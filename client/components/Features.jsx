@@ -8,12 +8,12 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-import venueImage from "../src/assets/image_6.png";
-import eventImage from "../src/assets/image_7.png";
-import cateringImage from "../src/assets/image_8.png";
-import budgetImage from "../src/assets/image_9.png";
-import plannerImage from "../src/assets/image_10.png";
-import giftsImage from "../src/assets/image_11.png";
+import venueImage from "../src/assets/ven.png";
+import eventImage from "../src/assets/decor.png";
+import cateringImage from "../src/assets/food.png";
+import budgetImage from "../src/assets/cop.png";
+import plannerImage from "../src/assets/ven1.png";
+import giftsImage from "../src/assets/cop2.png";
 
 const features = [
   {

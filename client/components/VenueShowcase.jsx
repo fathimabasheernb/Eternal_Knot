@@ -1,10 +1,10 @@
 import React from "react";
 import { MapPin, ArrowUpRight, Check, Sparkles } from "lucide-react";
 
-import image1 from "../src/assets/image_2.png";
-import image2 from "../src/assets/image_3.png";
-import image3 from "../src/assets/image_4.png";
-import image4 from "../src/assets/image_5.png";
+import image1 from "../src/assets/ven.png";
+import image2 from "../src/assets/ven1.png";
+import image3 from "../src/assets/ven2.png";
+import image4 from "../src/assets/ven3.png";
 
 const venues = [
   {
@@ -46,6 +46,7 @@ const VenueShowcase = () => {
       className="bg-[#FFF9F3] px-6 py-20 md:px-12 lg:px-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
+
         {/* Section Heading */}
         <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -71,6 +72,7 @@ const VenueShowcase = () => {
 
         {/* Featured Venue */}
         <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+
           {/* Featured Image */}
           <div className="group relative overflow-hidden rounded-2xl">
             <div className="h-[380px] overflow-hidden md:h-[530px]">
@@ -176,7 +178,6 @@ const VenueShowcase = () => {
             </span>
           </div>
 
-          {/* Mobile: Horizontal Swipe | Tablet/Desktop: Grid */}
           <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-3">
             {venues.slice(1).map((venue, index) => (
               <article

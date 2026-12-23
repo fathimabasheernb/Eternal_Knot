@@ -6,40 +6,77 @@ import {
   Navigate,
 } from "react-router-dom";
 
+// Admin
+import AdminLayout from "../src/admin/componets/AdminLyout";
+import AdminDashboard from "../src/admin/pages/AdminDashboard";
+import AdminBookings from "../src/admin/pages/AdminBookings";
+import AdminVenues from "../src/admin/pages/AdminVenues";
+
+// Main Pages
 import Home from "../pages/Home";
+import About from "../pages/About";
+import Contact from "../pages/Contact";
+import Explore from "../pages/Explore";
+
+// Booking Pages
+import Booking from "../pages/Booking";
+import BookingConfirmation from "../pages/BookingConfirmation";
+import MyBookings from "../pages/MyBookings";
+import BookingDetails from "../pages/BookingDetails";
+
+// Details Pages
+import VenueDetails from "../pages/VenueDetails";
+import VendorDetails from "../pages/VendorDetails";
+import CategoryPage from "../pages/CategoryPage";
+
+// Authentication
 import Login from "../components/auth/Login";
 import Register from "../components/auth/Register";
-
-// Check whether the user is logged in
-const ProtectedRoute = ({ children }) => {
-  const isAuthenticated = localStorage.getItem("isLoggedIn") === "true";
-
-  return isAuthenticated ? children : <Navigate to="/login" replace />;
-};
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
 
-        {/* Login Page */}
-        <Route path="/login" element={<Login />} />
+        {/* Admin Routes */}
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="bookings" element={<AdminBookings />} />
+          <Route path="venues" element={<AdminVenues />} />
+        </Route>
 
-        {/* Registration Page */}
+        {/* Main Pages */}
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/explore" element={<Explore />} />
+
+        {/* Category and Details */}
+        <Route path="/category/:categoryId" element={<CategoryPage />} />
+        <Route path="/venue/:id" element={<VenueDetails />} />
+        <Route path="/vendor/:id" element={<VendorDetails />} />
+
+        {/* Booking Flow */}
+        <Route path="/booking" element={<Booking />} />
+        <Route
+          path="/booking-confirmation"
+          element={<BookingConfirmation />}
+        />
+        <Route path="/my-bookings" element={<MyBookings />} />
+        <Route path="/booking-details/:id" element={<BookingDetails />} />
+
+        {/* Authentication */}
+        <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        {/* Protected Landing Page */}
+        {/* Redirects */}
         <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <Home />
-            </ProtectedRoute>
-          }
+          path="/Explore"
+          element={<Navigate to="/explore" replace />}
         />
 
-        {/* Redirect unknown routes */}
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        {/* 404 */}
+        <Route path="*" element={<Navigate to="/" replace />} />
 
       </Routes>
     </BrowserRouter>

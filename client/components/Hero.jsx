@@ -1,6 +1,6 @@
 import React from "react";
 import Navbar from "./Navbar";
-import heroImage from "../src/assets/image_1.png";
+import heroImage from "../src/assets/decor.png";
 const Hero = ({ language, setLanguage }) => {
 
   const scrollTo = (id) => {

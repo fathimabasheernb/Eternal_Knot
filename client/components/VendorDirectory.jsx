@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { MapPin, ArrowUpRight, Star } from "lucide-react";
 
-import venueImage from "../src/assets/image_12.png";
-import eventImage from "../src/assets/image_13.png";
-import cateringImage from "../src/assets/image_1.png";
+import venueImage from "../src/assets/ven.png";
+import eventImage from "../src/assets/decor.png";
+import cateringImage from "../src/assets/food.png";
 
 const vendors = [
   {
@@ -46,7 +46,9 @@ export default function VendorDirectory() {
   const filteredVendors =
     activeCategory === "All"
       ? vendors
-      : vendors.filter((vendor) => vendor.category === activeCategory);
+      : vendors.filter(
+          (vendor) => vendor.category === activeCategory
+        );
 
   return (
     <section
@@ -57,7 +59,6 @@ export default function VendorDirectory() {
 
         {/* Section Heading */}
         <div className="mb-10 flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
-
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[4px] text-[#A77B3D]">
               Our Wedding Professionals
@@ -93,7 +94,6 @@ export default function VendorDirectory() {
               </button>
             ))}
           </div>
-
         </div>
 
         {/* Vendor Cards */}
@@ -104,10 +104,8 @@ export default function VendorDirectory() {
               key={vendor.id}
               className="group min-w-[85%] snap-start overflow-hidden rounded-2xl border border-[#EADCCB] bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-[#D6AD62] hover:shadow-[0_18px_40px_rgba(59,7,24,0.12)] md:min-w-0"
             >
-
               {/* Vendor Image */}
               <div className="relative h-60 overflow-hidden">
-
                 <img
                   src={vendor.image}
                   alt={vendor.name}
@@ -125,14 +123,11 @@ export default function VendorDirectory() {
                   <Star size={13} fill="currentColor" />
                   {vendor.rating}
                 </div>
-
               </div>
 
               {/* Vendor Details */}
               <div className="p-6">
-
                 <div className="flex items-start justify-between gap-3">
-
                   <div>
                     <h3 className="font-serif text-2xl font-semibold text-[#3B0718] transition-colors group-hover:text-[#8B2945]">
                       {vendor.name}
@@ -148,7 +143,6 @@ export default function VendorDirectory() {
                     size={21}
                     className="mt-1 shrink-0 text-[#A77B3D] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                   />
-
                 </div>
 
                 <p className="mt-4 min-h-[48px] text-sm leading-6 text-[#75666A]">
@@ -157,7 +151,6 @@ export default function VendorDirectory() {
 
                 {/* Price and Button */}
                 <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#EADCCB] pt-5">
-
                   <div>
                     <p className="text-[10px] uppercase tracking-wider text-[#A18B81]">
                       Starting From
@@ -176,11 +169,8 @@ export default function VendorDirectory() {
                   >
                     View Details
                   </button>
-
                 </div>
-
               </div>
-
             </article>
           ))}
 
