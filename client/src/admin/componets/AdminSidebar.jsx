@@ -1,5 +1,7 @@
+
 import React from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+
 import {
   LayoutDashboard,
   CalendarDays,
@@ -14,6 +16,7 @@ import {
   LogOut,
   Heart,
   X,
+  MessageSquare,
 } from "lucide-react";
 
 const menuItems = [
@@ -21,11 +24,16 @@ const menuItems = [
   { label: "Bookings", path: "/admin/bookings", icon: CalendarDays },
   { label: "Venues", path: "/admin/venues", icon: Building2 },
   { label: "Vendors", path: "/admin/vendors", icon: Users },
+  { label: "Enquiries", path: "/admin/enquiries", icon: MessageSquare },
   { label: "Customers", path: "/admin/customers", icon: UserRound },
   { label: "Categories", path: "/admin/categories", icon: Grid2X2 },
   { label: "Reviews", path: "/admin/reviews", icon: Star },
   { label: "Payments", path: "/admin/payments", icon: CreditCard },
-  { label: "Reports", path: "/admin/reports", icon: ChartNoAxesColumnIncreasing },
+  {
+    label: "Reports",
+    path: "/admin/reports",
+    icon: ChartNoAxesColumnIncreasing,
+  },
   { label: "Settings", path: "/admin/settings", icon: Settings },
 ];
 
@@ -55,7 +63,8 @@ const AdminSidebar = ({ mobileOpen, onClose }) => {
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex h-[130px] items-center justify-center border-b border-white/10 px-5">
+        {/* Logo */}
+        <div className="relative flex h-[130px] items-center justify-center border-b border-white/10 px-5">
           <button
             onClick={() => navigate("/admin")}
             className="text-center"
@@ -82,6 +91,7 @@ const AdminSidebar = ({ mobileOpen, onClose }) => {
           </button>
         </div>
 
+        {/* Navigation */}
         <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-6">
           {menuItems.map(({ label, path, icon: Icon }) => (
             <NavLink
@@ -103,11 +113,13 @@ const AdminSidebar = ({ mobileOpen, onClose }) => {
           ))}
         </nav>
 
+        {/* Bottom Section */}
         <div className="px-5 pb-5">
           <div className="mb-5 rounded-2xl border border-white/30 px-4 py-5 text-center">
             <p className="font-serif text-sm text-[#FAF7F2]">
               Plan · Book · Celebrate
             </p>
+
             <Heart
               size={17}
               className="mx-auto mt-3 text-white/80"

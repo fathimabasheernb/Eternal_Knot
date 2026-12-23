@@ -16,8 +16,9 @@ import {
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-import { categories, vendors } from "../src/data/WeddingData";
+import { categories } from "../src/data/WeddingData";
 import { useVenues } from "../src/data/venueStorage";
+import { useVendors } from "../src/data/vendorStorage";
 
 const categoryMatches = {
   venues: ["venue"],
@@ -37,8 +38,9 @@ const categoryMatches = {
 const CategoryPage = () => {
   const { categoryId } = useParams();
 
-  // Get dynamically updated venues from shared storage
+  // Dynamically updated shared data
   const venues = useVenues();
+  const vendors = useVendors();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedSubcategory, setSelectedSubcategory] = useState("All");
@@ -76,7 +78,7 @@ const CategoryPage = () => {
         ...item,
         listingType: "vendor",
       }));
-  }, [categoryId, isVenueCategory, venues]);
+  }, [categoryId, isVenueCategory, venues, vendors]);
 
   // SEARCH, FILTER AND SORT
   const filteredListings = useMemo(() => {
@@ -225,7 +227,6 @@ const CategoryPage = () => {
 
           <div className="mt-8 flex items-center gap-3 text-sm text-white/80">
             <Sparkles size={17} className="text-[#FFCD77]" />
-
             {categoryListings.length} professionals and services
           </div>
         </div>
@@ -362,7 +363,7 @@ const CategoryPage = () => {
                 >
                   <div className="relative h-64 overflow-hidden">
                     <img
-                      src={item.image}
+                      src={item.image || category.image}
                       alt={item.name}
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                     />
@@ -420,7 +421,6 @@ const CategoryPage = () => {
                         size={15}
                         className="text-[#A77B3D]"
                       />
-
                       {item.location}
                     </div>
 

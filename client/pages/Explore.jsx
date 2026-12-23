@@ -19,8 +19,9 @@ import Footer from "../components/Footer";
 import heroVideo from "../src/assets/ven.mp4";
 import ctaImage from "../src/assets/ven5.png";
 
-import { categories, vendors } from "../src/data/WeddingData";
+import { categories } from "../src/data/WeddingData";
 import { useVenues } from "../src/data/venueStorage";
+import { useVendors } from "../src/data/vendorStorage";
 
 const categoryRoutes = {
   Venues: "venues",
@@ -37,11 +38,26 @@ const categoryRoutes = {
   "Wedding Gifts": "wedding-gifts",
 };
 
+const categoryKeywords = {
+  decoration: ["decorator", "decoration"],
+  catering: ["catering"],
+  photography: ["photography", "photographer"],
+  makeup: ["makeup", "beauty"],
+  mehendi: ["mehendi", "henna"],
+  "bridal-wear": ["bridal wear", "bridal-wear"],
+  jewellery: ["jewellery", "jewelry"],
+  entertainment: ["entertainment", "music", "dj"],
+  florists: ["florist", "florists", "flower"],
+  "event-planners": ["event planner", "event-planners"],
+  "wedding-gifts": ["wedding gift", "wedding-gifts", "gift"],
+};
+
 const Explore = () => {
   const navigate = useNavigate();
 
-  // Get admin-managed venues
+  // Admin-managed data
   const venues = useVenues();
+  const vendors = useVendors();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -64,7 +80,7 @@ const Explore = () => {
     );
   };
 
-  // Combine updated venues and vendors
+  // Combine admin-managed venues and vendors
   const allListings = useMemo(() => {
     const venueListings = (venues || []).map((venue) => ({
       ...venue,
@@ -77,7 +93,7 @@ const Explore = () => {
     }));
 
     return [...venueListings, ...vendorListings];
-  }, [venues]);
+  }, [venues, vendors]);
 
   // Search, category filtering and sorting
   const filteredListings = useMemo(() => {
@@ -91,24 +107,14 @@ const Explore = () => {
           (item) => item.listingType === "venue"
         );
       } else {
-        const categoryKeywords = {
-          decoration: ["decorator", "decoration"],
-          catering: ["catering"],
-          photography: ["photography"],
-          makeup: ["makeup"],
-          mehendi: ["mehendi"],
-          "bridal-wear": ["bridal wear"],
-          jewellery: ["jewellery", "jewelry"],
-          entertainment: ["entertainment"],
-          florists: ["florist"],
-          "event-planners": ["event planner"],
-          "wedding-gifts": ["wedding gift"],
-        };
-
         const keywords = categoryKeywords[categoryId] || [];
 
         result = result.filter((item) => {
-          const itemCategory = (item.category || "").toLowerCase();
+          if (item.listingType !== "vendor") return false;
+
+          const itemCategory = (item.category || "")
+            .toLowerCase()
+            .replace(/[-_]/g, " ");
 
           return keywords.some((keyword) =>
             itemCategory.includes(keyword)
@@ -118,7 +124,7 @@ const Explore = () => {
     }
 
     if (searchTerm.trim()) {
-      const search = searchTerm.toLowerCase();
+      const search = searchTerm.toLowerCase().trim();
 
       result = result.filter((item) => {
         const searchableText = [
@@ -126,6 +132,7 @@ const Explore = () => {
           item.location,
           item.category,
           item.description,
+          ...(item.services || []),
         ]
           .filter(Boolean)
           .join(" ")
@@ -152,9 +159,8 @@ const Explore = () => {
     return result;
   }, [allListings, selectedCategory, searchTerm, sortBy]);
 
-  const formatPrice = (price) => {
-    return Number(price || 0).toLocaleString("en-IN");
-  };
+  const formatPrice = (price) =>
+    Number(price || 0).toLocaleString("en-IN");
 
   return (
     <div className="min-h-screen bg-[#FFF8F6] text-[#300412]">
@@ -363,11 +369,17 @@ const Explore = () => {
                   className="group overflow-hidden rounded-2xl border border-[#F0E5E3] bg-[#FFFDFC] transition duration-300 hover:-translate-y-2 hover:shadow-xl"
                 >
                   <div className="relative h-64 overflow-hidden">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                    />
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center bg-[#F5F1ED] text-sm text-[#806C6D]">
+                        Image unavailable
+                      </div>
+                    )}
 
                     <div className="absolute inset-0 bg-gradient-to-t from-[#300412]/50 to-transparent" />
 
@@ -406,7 +418,7 @@ const Explore = () => {
                         </span>
                       </div>
 
-                      {item.reviews && (
+                      {item.reviews > 0 && (
                         <span className="text-xs text-[#806C6D]">
                           {item.reviews} reviews
                         </span>

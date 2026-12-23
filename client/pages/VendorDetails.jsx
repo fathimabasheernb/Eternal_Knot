@@ -9,36 +9,32 @@ import {
   CheckCircle2,
   Phone,
   Mail,
-  Clock,
   Sparkles,
   Camera,
   Send,
   ArrowUpRight,
   ShieldCheck,
   Package,
-  MessageCircle,
-  Images,
 } from "lucide-react";
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-import { vendors } from "../src/data/WeddingData";
+import { useVendors } from "../src/data/vendorStorage";
 
 const VendorDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
+  // Get dynamically updated vendors
+  const vendors = useVendors();
+
   const vendor = vendors.find(
     (item) => String(item.id) === String(id)
   );
 
-  const [selectedImage, setSelectedImage] = useState(
-    vendor?.image || ""
-  );
-
+  const [selectedImage, setSelectedImage] = useState("");
   const [selectedPackage, setSelectedPackage] = useState(null);
-
   const [isFavorite, setIsFavorite] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -49,6 +45,7 @@ const VendorDetails = () => {
     message: "",
   });
 
+  // CATEGORY NOT FOUND
   if (!vendor) {
     return (
       <div className="min-h-screen bg-[#FFF8F6]">
@@ -83,6 +80,9 @@ const VendorDetails = () => {
     ...(vendor.gallery || []),
   ].filter(Boolean);
 
+  const activeImage =
+    selectedImage || vendor.image || gallery[0] || "";
+
   const services = vendor.services || [];
   const packages = vendor.packages || [];
 
@@ -90,10 +90,10 @@ const VendorDetails = () => {
     Number(price || 0).toLocaleString("en-IN");
 
   const handleInputChange = (e) => {
-    setFormData({
-      ...formData,
+    setFormData((previous) => ({
+      ...previous,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
   const handleSubmit = (e) => {
@@ -105,26 +105,48 @@ const VendorDetails = () => {
     }
 
     const enquiry = {
+      id: Date.now().toString(),
       vendorId: vendor.id,
       vendorName: vendor.name,
       ...formData,
       selectedPackage:
         selectedPackage?.name || "Not selected",
+      status: "Pending",
+      createdAt: new Date().toISOString(),
     };
 
-    console.log("Vendor Enquiry:", enquiry);
+    // Save enquiry locally
+    try {
+      const savedEnquiries = JSON.parse(
+        localStorage.getItem("eternalKnotEnquiries") || "[]"
+      );
 
-    alert(
-      "Thank you! Your enquiry has been submitted successfully."
-    );
+      savedEnquiries.push(enquiry);
 
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      eventDate: "",
-      message: "",
-    });
+      localStorage.setItem(
+        "eternalKnotEnquiries",
+        JSON.stringify(savedEnquiries)
+      );
+
+      window.dispatchEvent(
+        new Event("eternalKnotEnquiriesUpdated")
+      );
+
+      alert(
+        "Thank you! Your enquiry has been submitted successfully."
+      );
+
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        eventDate: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Error saving enquiry:", error);
+      alert("Unable to submit your enquiry. Please try again.");
+    }
   };
 
   return (
@@ -176,9 +198,7 @@ const VendorDetails = () => {
                 </span>
 
                 {vendor.reviews && (
-                  <span>
-                    {vendor.reviews} Reviews
-                  </span>
+                  <span>{vendor.reviews} Reviews</span>
                 )}
               </div>
             </div>
@@ -216,7 +236,7 @@ const VendorDetails = () => {
                 {
                   icon: MapPin,
                   label: "Location",
-                  value: vendor.location,
+                  value: vendor.location || "Not specified",
                 },
                 {
                   icon: Package,
@@ -454,7 +474,7 @@ const VendorDetails = () => {
 
                 <div className="mt-8 overflow-hidden rounded-2xl">
                   <img
-                    src={selectedImage || vendor.image}
+                    src={activeImage}
                     alt={vendor.name}
                     className="h-[300px] w-full object-cover sm:h-[480px]"
                   />
@@ -466,7 +486,7 @@ const VendorDetails = () => {
                       key={index}
                       onClick={() => setSelectedImage(image)}
                       className={`h-24 w-28 shrink-0 overflow-hidden rounded-xl border-2 transition sm:h-28 sm:w-36 ${
-                        selectedImage === image
+                        activeImage === image
                           ? "border-[#A77B3D]"
                           : "border-transparent opacity-70 hover:opacity-100"
                       }`}

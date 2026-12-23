@@ -1,3 +1,4 @@
+
 import React from "react";
 import {
   BrowserRouter,
@@ -11,6 +12,8 @@ import AdminLayout from "../src/admin/componets/AdminLyout";
 import AdminDashboard from "../src/admin/pages/AdminDashboard";
 import AdminBookings from "../src/admin/pages/AdminBookings";
 import AdminVenues from "../src/admin/pages/AdminVenues";
+import AdminVendors from "../src/admin/pages/AdminVendors";
+import AdminEnquiries from "../src/admin/pages/AdminEnquiries";
 
 // Main Pages
 import Home from "../pages/Home";
@@ -37,12 +40,13 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-
         {/* Admin Routes */}
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
           <Route path="bookings" element={<AdminBookings />} />
           <Route path="venues" element={<AdminVenues />} />
+          <Route path="vendors" element={<AdminVendors />} />
+          <Route path="enquiries" element={<AdminEnquiries />} />
         </Route>
 
         {/* Main Pages */}
@@ -77,7 +81,6 @@ function App() {
 
         {/* 404 */}
         <Route path="*" element={<Navigate to="/" replace />} />
-
       </Routes>
     </BrowserRouter>
   );
